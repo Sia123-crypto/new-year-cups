@@ -230,7 +230,7 @@ function choose(i){
  hint.textContent='Звезда показана под правильным колпачком. Готовься к следующему раунду!';
  busy=false;
 }
-slots.forEach((s,i)=>s.querySelector('.cup').addEventListener('click',()=>choose(i)));
+slots.forEach(s=>s.querySelector('.cup').addEventListener('click',()=>choose(slots.indexOf(s))));
 async function start(){
  if(busy)return;
  if(phase==='result'){clearClasses();phase='ready';}
